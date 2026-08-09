@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Subscribe - NewsletterHub</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="logo">
+        NewsletterHub
+    </div>
+
+    <nav>
+
+        <a href="index.html">
+            Home
+        </a>
+
+        <a href="index.html#newsletters">
+            Newsletters
+        </a>
+
+        <a href="index.html#about">
+            About
+        </a>
+
+        <a href="subscribe.html">
+            Subscribe
+        </a>
+
+        <a href="admin/login.html" class="admin-link">
+            Admin Login
+        </a>
+
+    </nav>
+
+</header>
+
+<div class="form-container">
+
+    <div class="form-card">
+
+        <h2>Subscribe to Our Newsletter</h2>
+
+        <p>
+            Enter your details below to receive the latest updates.
+        </p>
+
+        <div
+            id="subscribeMessage"
+            class="message"
+        ></div>
+
+        <form id="subscribeForm">
+
+            <div class="form-group">
+
+                <label for="name">
+                    Full Name
+                </label>
+
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Enter your full name"
+                    required
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="email">
+                    Email Address
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email"
+                    required
+                >
+
+            </div>
+
+            <button
+                type="submit"
+                class="btn form-button"
+            >
+                Subscribe
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<footer>
+
+    <div class="footer-content">
+
+        <div>
+            <h3>NewsletterHub</h3>
+            <p>Simple. Smart. Informative.</p>
+        </div>
+
+        <div>
+            <p>© 2026 Newsletter Management System</p>
+        </div>
+
+    </div>
+
+</footer>
+
+<script>
+
+const subscribeForm =
+    document.getElementById("subscribeForm");
+
+subscribeForm.addEventListener(
+    "submit",
+    function(event) {
+
+        event.preventDefault();
+
+        const name =
+            document.getElementById("name").value.trim();
+
+        const email =
+            document.getElementById("email").value.trim();
+
+        const message =
+            document.getElementById("subscribeMessage");
+
+        if (!name || !email) {
+
+            message.className =
+                "message error";
+
+            message.textContent =
+                "Please fill in all fields.";
+
+            message.style.display = "block";
+
+            return;
+        }
+
+        let subscribers =
+            JSON.parse(
+                localStorage.getItem("subscribers") || "[]"
+            );
+
+        const alreadySubscribed =
+            subscribers.some(
+                subscriber =>
+                    subscriber.email.toLowerCase() ===
+                    email.toLowerCase()
+            );
+
+        if (alreadySubscribed) {
+
+            message.className =
+                "message error";
+
+            message.textContent =
+                "This email is already subscribed.";
+
+            message.style.display = "block";
+
+            return;
+        }
+
+        const subscriber = {
+
+            id: Date.now(),
+
+            name: name,
+
+            email: email,
+
+            date: new Date().toLocaleDateString("en-GB")
+
+        };
+
+        subscribers.push(subscriber);
+
+        localStorage.setItem(
+            "subscribers",
+            JSON.stringify(subscribers)
+        );
+
+        message.className =
+            "message success";
+
+        message.textContent =
+            "Successfully subscribed to our newsletter!";
+
+        message.style.display = "block";
+
+        subscribeForm.reset();
+
+    }
+);
+
+</script>
+
+</body>
+
+</html>
